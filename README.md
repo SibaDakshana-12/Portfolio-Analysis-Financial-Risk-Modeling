@@ -151,13 +151,15 @@ The optimization is implemented using **SciPy's SLSQP constrained optimizer**.
 
 Given a risk-free rate $r_f$, the tangency portfolio maximizes the Sharpe ratio:
 
-**Sharpe Ratio:** $\frac{\mu_p-r_f}{\sigma_p}$
+**Sharpe Ratio:** 
+
+$$ \frac{\mu_p-r_f}{\sigma_p} $$
 
 The resulting portfolio is treated as the **market / tangency portfolio** for the analysis.
 
 The Capital Market Line is:
 
-$\mu_p = r_f + \frac{\mu_M-r_f}{\sigma_M}\sigma_p$
+$$ \mu_p = r_f + \frac{\mu_M-r_f}{\sigma_M}\sigma_p $$
 
 The project computes and visualizes the CML together with the efficient frontier.
 
