@@ -160,9 +160,10 @@ The Capital Market Line is:
 **&mu;<sub>p</sub> = r<sub>f</sub> + [(&mu;<sub>M</sub> &minus; r<sub>f</sub>) / &sigma;<sub>M</sub>] &sigma;<sub>p</sub>**
 
 The project computes and visualizes the CML together with the efficient frontier.
+
 ---
 
-📊 CAPM & Security Market Line
+## 📊 CAPM & Security Market Line
 
 For each stock, systematic risk is measured using beta:
 
