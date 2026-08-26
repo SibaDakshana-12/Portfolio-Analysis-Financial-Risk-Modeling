@@ -149,31 +149,6 @@ The optimization is implemented using **SciPy's SLSQP constrained optimizer**.
 
 ## 🎯 Market Portfolio & Capital Market Line
 
-Given a risk-free rate $r_f$, the tangency portfolio maximizes the Sharpe ratio:
-
-$$
-\mathrm{Sharpe\ Ratio}
-=
-\frac{\mu_p-r_f}{\sigma_p}
-$$
-
-The resulting portfolio is treated as the **market / tangency portfolio** for the analysis.
-
-The Capital Market Line is:
-
-$$
-\mu_p
-=
-r_f+
-\frac{\mu_M-r_f}{\sigma_M}\sigma_p
-$$
-
-The project computes and visualizes the CML together with the efficient frontier.
-
----
-
-## 🎯 Market Portfolio & Capital Market Line
-
 Given a risk-free rate r<sub>f</sub>, the tangency portfolio maximizes the Sharpe ratio:
 
 **Sharpe Ratio = (&mu;<sub>p</sub> &minus; r<sub>f</sub>) / &sigma;<sub>p</sub>**
@@ -187,32 +162,28 @@ The Capital Market Line is:
 The project computes and visualizes the CML together with the efficient frontier.
 ---
 
-## 📊 CAPM & Security Market Line
+📊 CAPM & Security Market Line
 
 For each stock, systematic risk is measured using beta:
 
-$$
-\beta_i = \frac{\mathrm{Cov}(r_i,r_M)}{\mathrm{Var}(r_M)}
-$$
+$$ \beta_i = \frac{\mathrm{Cov}(r_i,r_M)}{\mathrm{Var}(r_M)} $$
 
 Beta is independently estimated using two methods:
 
-1. **Covariance / variance method**
-2. **OLS regression**
+Covariance / variance method
+OLS regression
 
 The CAPM-implied expected return is:
 
-$$
-E[R_i] = r_f + \beta_i\left(E[R_M]-r_f\right)
-$$
+$$ E[R_i] = r_f + \beta_i\left(E[R_M]-r_f\right) $$
 
 This produces the Security Market Line:
 
-$$
-E[R_i] = r_f + \beta_i\left(E[R_M]-r_f\right)
-$$
+$$ E[R_i] = r_f + \beta_i\left(E[R_M]-r_f\right) $$
 
 Actual stock returns are plotted against their betas to identify securities that lie above or below the theoretical SML.
+
+---
 
 ### CAPM Interpretation
 
