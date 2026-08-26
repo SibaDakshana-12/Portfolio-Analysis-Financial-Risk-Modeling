@@ -1,11 +1,12 @@
 # 📊 Portfolio Optimization & CAPM Analysis
 
 <p align="center">
+  <strong>Markowitz Mean-Variance Optimization · Capital Market Line · CAPM · Security Market Line</strong>
+</p>
 
-**Markowitz Mean-Variance Optimization · Capital Market Line · CAPM · Security Market Line**
-
-A quantitative finance project implementing portfolio optimization and asset-pricing models from scratch, with applications to real BSE and NSE equity data from 2021–2025.
-
+<p align="center">
+  A quantitative finance project implementing portfolio optimization and asset-pricing models from scratch,
+  with applications to real BSE and NSE equity data from 2021–2025.
 </p>
 
 ---
@@ -22,7 +23,7 @@ Indian Institute of Technology Guwahati
 
 This project develops a reusable **portfolio optimization and asset-pricing engine** based on Modern Portfolio Theory and CAPM.
 
-The analysis is performed in two stages:
+The analysis is performed in two stages.
 
 ### 1. Three-Asset Markowitz Model
 
@@ -204,27 +205,12 @@ $$
 
 Actual stock returns are plotted against their betas to identify securities that lie above or below the theoretical SML.
 
----
+### CAPM Interpretation
 
-## 🔬 CAPM Interpretation
-
-### Above the SML
-
-$$
-R_i>E[R_i]
-$$
-
-The stock generated a higher return than predicted by CAPM for its level of systematic risk.
-
-### Below the SML
-
-$$
-R_i<E[R_i]
-$$
-
-The stock generated a lower return than predicted by CAPM for its level of systematic risk.
-
-The analysis therefore provides an empirical comparison between **realized returns and CAPM-implied returns**.
+| Position | Interpretation |
+|---|---|
+| **Above SML** | Actual return is higher than the CAPM-implied return for the observed systematic risk |
+| **Below SML** | Actual return is lower than the CAPM-implied return for the observed systematic risk |
 
 ---
 
@@ -240,84 +226,259 @@ Daily market data obtained from **Yahoo Finance using `yfinance`**.
 
 ### BSE Dataset
 
-#### Index Constituents
+| Category | Securities |
+|---|---|
+| **Index Constituents** | ALKEM, AUROPHARMA, BAJFINANCE, FEDERALBNK, GODREJCP, HAVELLS, HDFCBANK, HINDUNILVR, ICICIBANK, INFY |
+| **Non-Index Stocks** | JUBLFOOD, LT, LUPIN, MARUTI, MPHASIS, NAUKRI, RELIANCE, SBIN, SRF, TCS |
+| **Market Benchmark** | `^BSESN` — Sensex |
 
-```text
-ALKEM.BO
-AUROPHARMA.BO
-BAJFINANCE.BO
-FEDERALBNK.BO
-GODREJCP.BO
-HAVELLS.BO
-HDFCBANK.BO
-HINDUNILVR.BO
-ICICIBANK.BO
-INFY.BO
-Non-Index Stocks
-JUBLFOOD.BO
-LT.BO
-LUPIN.BO
-MARUTI.BO
-MPHASIS.BO
-NAUKRI.BO
-RELIANCE.BO
-SBIN.BO
-SRF.BO
-TCS.BO
-Market Benchmark
-^BSESN
-NSE Dataset
+### NSE Dataset
 
-The NSE dataset uses the corresponding .NS listings of the same 20 stocks.
+The NSE dataset uses the corresponding `.NS` listings of the same 20 stocks.
 
-Market benchmark:
+**Market benchmark:** `^NSEI` — Nifty 50
 
-^NSEI
-📊 Return Construction
+### Return Construction
 
 Daily returns are calculated from the price series as:
 
-$$ R_t= \frac{P_t-P_{t-1}}{P_{t-1}}. $$
+$$
+R_t=\frac{P_t-P_{t-1}}{P_{t-1}}
+$$
 
 Annualized expected returns are estimated as:
 
-$$ \mu_{\text{annual}} = 252\cdot\bar{R}_{\text{daily}}. $$
+$$
+\mu_{\text{annual}}
+=
+252\cdot\bar{R}_{\text{daily}}
+$$
 
 The annualized covariance matrix is calculated as:
 
-$$ C_{\text{annual}} = 252C_{\text{daily}}. $$
-⚙️ Implementation
+$$
+C_{\text{annual}}
+=
+252C_{\text{daily}}
+$$
 
-The project is organized around a generic n-asset portfolio engine, allowing the same optimization functions to work with different asset universes.
+---
 
-Core Portfolio Functions
-Function	Purpose
-port_return()	Portfolio expected return
-port_risk()	Portfolio standard deviation
-min_risk_for_target_return()	Minimum-risk portfolio for a target return
-global_min_variance_portfolio()	Global minimum-variance portfolio
-tangency_portfolio()	Maximum-Sharpe / tangency portfolio
-efficient_frontier()	Efficient frontier generation
-CAPM Functions
-Function	Purpose
-beta_covariance_method()	Beta using covariance / variance
-beta_regression_method()	Beta using OLS regression
-capm_analysis()	End-to-end CAPM and SML analysis
+## ⚙️ Implementation
+
+The project is organized around a generic **n-asset portfolio engine**, allowing the same optimization functions to work with different asset universes.
+
+### Portfolio Functions
+
+| Function | Purpose |
+|---|---|
+| `port_return()` | Portfolio expected return |
+| `port_risk()` | Portfolio standard deviation |
+| `min_risk_for_target_return()` | Minimum-risk portfolio for a target return |
+| `global_min_variance_portfolio()` | Global minimum-variance portfolio |
+| `tangency_portfolio()` | Maximum-Sharpe / tangency portfolio |
+| `efficient_frontier()` | Efficient frontier generation |
+
+### CAPM Functions
+
+| Function | Purpose |
+|---|---|
+| `beta_covariance_method()` | Beta using covariance / variance |
+| `beta_regression_method()` | Beta using OLS regression |
+| `capm_analysis()` | End-to-end CAPM and SML analysis |
 
 Optimization is performed using:
 
+```python
 scipy.optimize.minimize
+```
 
-with the SLSQP method.
+with the **SLSQP** method.
 
-The same framework supports both:
+The same framework supports:
 
-Short-sale-allowed portfolios
-Long-only portfolios
-📁 Repository Structure
+- Short-sale-allowed portfolios
+- Long-only portfolios
+
+---
+
+## 🔄 Analysis Workflow
+
+```text
+                    ┌──────────────────────┐
+                    │    Market Price Data │
+                    └──────────┬───────────┘
+                               │
+                               ▼
+                    ┌──────────────────────┐
+                    │    Daily Returns     │
+                    └──────────┬───────────┘
+                               │
+                               ▼
+              ┌─────────────────────────────────┐
+              │ Annualized Returns & Covariance │
+              └────────────────┬────────────────┘
+                               │
+                               ▼
+                    ┌──────────────────────┐
+                    │ Portfolio Optimization│
+                    └──────────┬───────────┘
+                               │
+              ┌────────────────┴────────────────┐
+              ▼                                 ▼
+   ┌─────────────────────┐          ┌─────────────────────┐
+   │  Efficient Frontier │          │ Tangency / Market   │
+   │  & Minimum Variance │          │ Portfolio           │
+   └──────────┬──────────┘          └──────────┬──────────┘
+              │                                │
+              └────────────────┬───────────────┘
+                               ▼
+                    ┌──────────────────────┐
+                    │ Capital Market Line  │
+                    └──────────┬───────────┘
+                               │
+                               ▼
+                    ┌──────────────────────┐
+                    │    CAPM Analysis     │
+                    └──────────┬───────────┘
+                               │
+                 ┌─────────────┴─────────────┐
+                 ▼                           ▼
+        ┌─────────────────┐         ┌─────────────────┐
+        │ Beta Estimation │         │ Security Market │
+        │ Cov/Var + OLS   │         │ Line (SML)      │
+        └────────┬────────┘         └────────┬────────┘
+                 │                           │
+                 └─────────────┬─────────────┘
+                               ▼
+                  ┌──────────────────────────┐
+                  │ Actual vs CAPM-Expected  │
+                  │ Returns                  │
+                  └──────────────────────────┘
+```
+
+---
+
+## 📊 Analysis Components
+
+### Three-Asset Portfolio Analysis
+
+The three-asset analysis generates:
+
+- Efficient frontier
+- Global minimum-variance portfolio
+- Tangency / market portfolio
+- Capital Market Line
+- Long-only feasible region
+- Pairwise minimum-variance curves
+- Portfolio weights along the minimum-variance curve
+
+### BSE Analysis
+
+The BSE analysis includes:
+
+- Sensex market data
+- Index-stock portfolio
+- Non-index-stock portfolio
+- Efficient frontiers
+- Tangency portfolios
+- Capital Market Lines
+- Stock betas
+- Security Market Line
+- CAPM return comparison
+
+### NSE Analysis
+
+The NSE analysis applies the same framework using:
+
+- Nifty 50 market data
+- Index-stock portfolio
+- Non-index-stock portfolio
+- Efficient frontiers
+- Tangency portfolios
+- Capital Market Lines
+- Stock betas
+- Security Market Line
+- CAPM return comparison
+
+---
+
+## 🖼️ Visualizations
+
+### Three-Asset Portfolio Analysis
+
+<table>
+<tr>
+<td align="center">
+<strong>Efficient Frontier & CML</strong><br><br>
+<img src="part1_frontier_cml.png" width="420">
+</td>
+<td align="center">
+<strong>Long-Only Feasible Region</strong><br><br>
+<img src="part1_constrained_frontier.png" width="420">
+</td>
+</tr>
+<tr>
+<td align="center" colspan="2">
+<strong>Portfolio Weights</strong><br><br>
+<img src="part1_weights.png" width="650">
+</td>
+</tr>
+</table>
+
+---
+
+### BSE Analysis
+
+<table>
+<tr>
+<td align="center">
+<strong>Index Stocks</strong><br><br>
+<img src="part2_BSE_Sensex_In-Index_Stocks.png" width="420">
+</td>
+<td align="center">
+<strong>Non-Index Stocks</strong><br><br>
+<img src="part2_BSE_Sensex_Non-Index_Stocks.png" width="420">
+</td>
+</tr>
+<tr>
+<td align="center" colspan="2">
+<strong>Security Market Line</strong><br><br>
+<img src="part2_BSE_Sensex_SML.png" width="650">
+</td>
+</tr>
+</table>
+
+---
+
+### NSE Analysis
+
+<table>
+<tr>
+<td align="center">
+<strong>Index Stocks</strong><br><br>
+<img src="part2_NSE_Nifty_50_In-Index_Stocks.png" width="420">
+</td>
+<td align="center">
+<strong>Non-Index Stocks</strong><br><br>
+<img src="part2_NSE_Nifty_50_Non-Index_Stocks.png" width="420">
+</td>
+</tr>
+<tr>
+<td align="center" colspan="2">
+<strong>Security Market Line</strong><br><br>
+<img src="part2_NSE_Nifty_50_SML.png" width="650">
+</td>
+</tr>
+</table>
+
+---
+
+## 📁 Repository Structure
 
 All project files are stored directly in the repository root.
 
+```text
 Portfolio-Optimization-CAPM/
 │
 ├── portfolio_analysis.py
@@ -341,186 +502,173 @@ Portfolio-Optimization-CAPM/
 ├── part2_NSE_Nifty_50_SML.png
 │
 └── README.md
-🔄 Analysis Workflow
-📊 Analysis Components
-Markowitz Analysis
+```
 
-The project generates:
+---
 
-Efficient frontier
-Global minimum-variance portfolio
-Tangency / market portfolio
-Capital Market Line
-Long-only feasible region
-Pairwise minimum-variance curves
-Portfolio weights along the minimum-variance curve
-BSE Analysis
+## 🛠️ Tech Stack
 
-The project analyzes:
+| Technology | Purpose |
+|---|---|
+| **Python** | Core implementation |
+| **NumPy** | Numerical computation |
+| **Pandas** | Data processing |
+| **SciPy** | Constrained optimization |
+| **Matplotlib** | Financial visualization |
+| **yfinance** | Market data |
+| **LaTeX** | Technical report |
 
-BSE Sensex market data
-Index-stock portfolio
-Non-index-stock portfolio
-Efficient frontiers
-Tangency portfolios
-Capital Market Lines
-Stock betas
-Security Market Line
-NSE Analysis
+---
 
-The same framework is applied using:
-
-Nifty 50 market data
-Index-stock portfolio
-Non-index-stock portfolio
-Efficient frontiers
-Tangency portfolios
-Capital Market Lines
-Stock betas
-Security Market Line
-🖼️ Visualizations
-Three-Asset Portfolio Analysis
-Efficient Frontier & CML
-
-Long-Only Feasible Region & Pairwise Curves
-
-Portfolio Weights
-
-BSE Analysis
-BSE — Index Stocks
-
-BSE — Non-Index Stocks
-
-BSE — Security Market Line
-
-NSE Analysis
-NSE — Index Stocks
-
-NSE — Non-Index Stocks
-
-NSE — Security Market Line
-
-🛠️ Tech Stack
-Technology	Purpose
-Python	Core implementation
-NumPy	Numerical computation
-Pandas	Data processing
-SciPy	Constrained optimization
-Matplotlib	Financial visualization
-yfinance	Market data
-LaTeX	Technical report
-▶️ Installation
+## ▶️ Installation
 
 Clone the repository:
 
+```bash
 git clone <your-repository-url>
 cd Portfolio-Optimization-CAPM
+```
 
 Install the required Python packages:
 
-pip install numpy pandas matplotlib scipy
-▶️ Running the Analysis
+```bash
+pip install numpy pandas matplotlib scipy yfinance
+```
+
+---
+
+## ▶️ Running the Analysis
 
 Run the complete analysis:
 
+```bash
 python portfolio_analysis.py
+```
 
 The program:
 
-Computes the three-asset efficient frontier
-Calculates the minimum-variance portfolio
-Computes the tangency / market portfolio
-Constructs the Capital Market Line
-Generates the long-only feasible region
-Generates pairwise minimum-variance curves
-Computes portfolio-weight relationships
-Loads BSE data
-Loads NSE data
-Computes efficient frontiers
-Computes market portfolios
-Constructs Capital Market Lines
-Estimates stock betas
-Constructs Security Market Lines
-Compares actual and CAPM-implied returns
+1. Computes the three-asset efficient frontier
+2. Calculates the minimum-variance portfolio
+3. Computes the tangency / market portfolio
+4. Constructs the Capital Market Line
+5. Generates the long-only feasible region
+6. Generates pairwise minimum-variance curves
+7. Computes portfolio-weight relationships
+8. Loads BSE data
+9. Loads NSE data
+10. Computes efficient frontiers
+11. Computes market portfolios
+12. Constructs Capital Market Lines
+13. Estimates stock betas
+14. Constructs Security Market Lines
+15. Compares actual and CAPM-implied returns
 
-The analysis generates the corresponding plots as PNG files.
+The corresponding analysis plots are saved as PNG files.
 
-📄 Technical Report
+---
+
+## 📄 Technical Report
 
 The complete mathematical derivations, methodology, tables, plots, and empirical results are provided in:
 
+```text
 Portfolio_Optimization_CAPM_Report.pdf
+```
 
 The LaTeX source is also included:
 
+```text
 report.tex
+```
 
 To compile the report:
 
+```bash
 pdflatex report.tex
 pdflatex report.tex
+```
 
 Running LaTeX twice ensures that cross-references and document elements are updated correctly.
 
-📌 Key Results
+---
+
+## 📌 Key Results
 
 The analysis demonstrates:
 
-Beta estimates obtained using covariance/variance and OLS regression are numerically consistent.
-The portfolio optimization framework produces the expected efficient-frontier structure.
-The tangency portfolio provides the maximum Sharpe ratio among feasible risky portfolios under the specified constraints.
-Actual stock returns can be compared directly with CAPM-implied returns through the SML.
-Several securities generated returns above their CAPM-implied values, while others underperformed relative to their systematic risk.
-BSE and NSE analyses exhibit broadly similar behaviour for corresponding companies.
+- Beta estimates obtained using covariance/variance and OLS regression are numerically consistent.
+- The portfolio optimization framework produces the expected efficient-frontier structure.
+- The tangency portfolio provides the maximum Sharpe ratio among feasible risky portfolios under the specified constraints.
+- Actual stock returns can be compared directly with CAPM-implied returns through the SML.
+- Several securities generated returns above their CAPM-implied values, while others underperformed relative to their systematic risk.
+- BSE and NSE analyses exhibit broadly similar behaviour for corresponding companies.
 
-Note: Stock-level conclusions are sample-period observations and should not be interpreted as investment recommendations.
+> **Note:** Stock-level conclusions are sample-period observations and should not be interpreted as investment recommendations.
 
-🧠 Quantitative Finance Concepts
+---
+
+## 🧠 Quantitative Finance Concepts
 
 This project demonstrates practical implementation of:
 
-Modern Portfolio Theory
-Mean-Variance Optimization
-Constrained Numerical Optimization
-Risk-Return Analysis
-Sharpe Ratio
-Capital Market Line
-Security Market Line
-Capital Asset Pricing Model
-Systematic Risk
-Beta Estimation
-Covariance Analysis
-Regression Analysis
-Empirical Financial Data Analysis
-🔑 Project Takeaway
-Market Data
-     ↓
-Daily Returns
-     ↓
-Return & Covariance Estimation
-     ↓
-Portfolio Optimization
-     ↓
-Efficient Frontier
-     ↓
-Tangency / Market Portfolio
-     ↓
-Capital Market Line
-     ↓
-Beta Estimation
-     ↓
-CAPM
-     ↓
-Security Market Line
-     ↓
-Actual vs. CAPM-Expected Return
+- Modern Portfolio Theory
+- Mean-Variance Optimization
+- Constrained Numerical Optimization
+- Risk-Return Analysis
+- Sharpe Ratio
+- Capital Market Line
+- Security Market Line
+- Capital Asset Pricing Model
+- Systematic Risk
+- Beta Estimation
+- Covariance Analysis
+- Regression Analysis
+- Empirical Financial Data Analysis
 
-The project provides an end-to-end implementation connecting portfolio construction, numerical optimization, and empirical asset pricing using real Indian equity-market data.
+---
+
+## 🔑 Project Takeaway
+
+```text
+Market Data
+     │
+     ▼
+Daily Returns
+     │
+     ▼
+Return & Covariance Estimation
+     │
+     ▼
+Portfolio Optimization
+     │
+     ▼
+Efficient Frontier
+     │
+     ▼
+Tangency / Market Portfolio
+     │
+     ▼
+Capital Market Line
+     │
+     ▼
+Beta Estimation
+     │
+     ▼
+CAPM
+     │
+     ▼
+Security Market Line
+     │
+     ▼
+Actual vs. CAPM-Expected Return
+```
+
+The project provides an end-to-end implementation connecting **portfolio construction, numerical optimization, and empirical asset pricing** using real Indian equity-market data.
+
+---
 
 <p align="center">
-
-Siba Sankar Mallick
-B.Tech — Mathematics & Computing
-Indian Institute of Technology Guwahati
-
-</p> ```
+  <strong>Siba Sankar Mallick</strong><br>
+  B.Tech — Mathematics & Computing<br>
+  Indian Institute of Technology Guwahati
+</p>
