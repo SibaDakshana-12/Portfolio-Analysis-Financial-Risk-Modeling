@@ -94,7 +94,7 @@ The real-data analysis includes:
 | Long-only Constraint | $w_i \geq 0$ |
 | Market Portfolio | $\displaystyle \arg\max_w \frac{\mu_p-r_f}{\sigma_p}$ |
 | Capital Market Line | $\displaystyle \mu=r_f+\frac{\mu_M-r_f}{\sigma_M}\sigma$ |
-| Beta | $\displaystyle \beta_i=\frac{\operatorname{Cov}(r_i,r_M)}{\operatorname{Var}(r_M)}$ |
+| Beta | $\beta_i=\frac{\mathrm{Cov}(r_i,r_M)}{\mathrm{Var}(r_M)}$ |
 | CAPM / SML | $\displaystyle \mu_i=r_f+\beta_i(\mu_M-r_f)$ |
 
 ---
@@ -152,9 +152,9 @@ The optimization is implemented using **SciPy's SLSQP constrained optimizer**.
 Given a risk-free rate $r_f$, the tangency portfolio maximizes the Sharpe ratio:
 
 $$
-\text{Sharpe Ratio}
+\mathrm{Sharpe\ Ratio}
 =
-\frac{\mu_p-r_f}{\sigma_p}.
+\frac{\mu_p-r_f}{\sigma_p}
 $$
 
 The resulting portfolio is treated as the **market / tangency portfolio** for the analysis.
@@ -165,7 +165,7 @@ $$
 \mu_p
 =
 r_f+
-\frac{\mu_M-r_f}{\sigma_M}\sigma_p.
+\frac{\mu_M-r_f}{\sigma_M}\sigma_p
 $$
 
 The project computes and visualizes the CML together with the efficient frontier.
@@ -177,9 +177,10 @@ The project computes and visualizes the CML together with the efficient frontier
 For each stock, systematic risk is measured using beta:
 
 $$
-\beta_i=
-\frac{\operatorname{Cov}(r_i,r_M)}
-{\operatorname{Var}(r_M)}.
+\beta_i
+=
+\frac{\mathrm{Cov}(r_i,r_M)}
+{\mathrm{Var}(r_M)}
 $$
 
 Beta is independently estimated using two methods:
@@ -192,7 +193,7 @@ The CAPM-implied expected return is:
 $$
 E[R_i]
 =
-r_f+\beta_i\left(E[R_M]-r_f\right).
+r_f+\beta_i\left(E[R_M]-r_f\right)
 $$
 
 This produces the Security Market Line:
@@ -200,7 +201,7 @@ This produces the Security Market Line:
 $$
 E[R_i]
 =
-r_f+\beta_i\left(E[R_M]-r_f\right).
+r_f+\beta_i\left(E[R_M]-r_f\right)
 $$
 
 Actual stock returns are plotted against their betas to identify securities that lie above or below the theoretical SML.
@@ -249,17 +250,13 @@ $$
 Annualized expected returns are estimated as:
 
 $$
-\mu_{\text{annual}}
-=
-252\cdot\bar{R}_{\text{daily}}
+\mu_{\mathrm{annual}} = 252\bar{R}_{\mathrm{daily}}
 $$
 
 The annualized covariance matrix is calculated as:
 
 $$
-C_{\text{annual}}
-=
-252C_{\text{daily}}
+C_{\mathrm{annual}} = 252C_{\mathrm{daily}}
 $$
 
 ---
