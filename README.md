@@ -465,7 +465,6 @@ Portfolio-Optimization-CAPM/
 ├── bsedata1.csv
 ├── nsedata1.csv
 │
-├── report.tex
 ├── Portfolio_Optimization_CAPM_Report.pdf
 │
 ├── part1_frontier_cml.png
