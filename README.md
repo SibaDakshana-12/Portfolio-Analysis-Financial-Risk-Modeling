@@ -174,10 +174,11 @@ The project computes and visualizes the CML together with the efficient frontier
 
 ## 🎯 Market Portfolio & Capital Market Line
 
-Given a risk-free rate r<sub>f</sub>, the tangency portfolio maximizes the Sharpe ratio:
+Given a risk-free rate $r_f$, the tangency portfolio maximizes the Sharpe ratio:
 
 $$
-\text{Sharpe Ratio} = \frac{\mu_p-r_f}{\sigma_p}
+\text{Sharpe Ratio} =
+\frac{\mu_p-r_f}{\sigma_p}
 $$
 
 The resulting portfolio is treated as the **market / tangency portfolio** for the analysis.
@@ -185,11 +186,12 @@ The resulting portfolio is treated as the **market / tangency portfolio** for th
 The Capital Market Line is:
 
 $$
-\mu_p = r_f + \frac{\mu_M-r_f}{\sigma_M}\sigma_p
+\mu_p =
+r_f+
+\frac{\mu_M-r_f}{\sigma_M}\sigma_p
 $$
 
 The project computes and visualizes the CML together with the efficient frontier.
-
 ---
 
 ## 📊 CAPM & Security Market Line
