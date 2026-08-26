@@ -149,15 +149,15 @@ The optimization is implemented using **SciPy's SLSQP constrained optimizer**.
 
 ## 🎯 Market Portfolio & Capital Market Line
 
-Given a risk-free rate r<sub>f</sub>, the tangency portfolio maximizes the Sharpe ratio:
+Given a risk-free rate $r_f$, the tangency portfolio maximizes the Sharpe ratio:
 
-**Sharpe Ratio = (&mu;<sub>p</sub> &minus; r<sub>f</sub>) / &sigma;<sub>p</sub>**
+**Sharpe Ratio:** $\frac{\mu_p-r_f}{\sigma_p}$
 
 The resulting portfolio is treated as the **market / tangency portfolio** for the analysis.
 
 The Capital Market Line is:
 
-**&mu;<sub>p</sub> = r<sub>f</sub> + [(&mu;<sub>M</sub> &minus; r<sub>f</sub>) / &sigma;<sub>M</sub>] &sigma;<sub>p</sub>**
+$\mu_p = r_f + \frac{\mu_M-r_f}{\sigma_M}\sigma_p$
 
 The project computes and visualizes the CML together with the efficient frontier.
 
@@ -171,8 +171,8 @@ $$ \beta_i = \frac{\mathrm{Cov}(r_i,r_M)}{\mathrm{Var}(r_M)} $$
 
 Beta is independently estimated using two methods:
 
-Covariance / variance method
-OLS regression
+1. **Covariance / variance method**
+2. **OLS regression**
 
 The CAPM-implied expected return is:
 
